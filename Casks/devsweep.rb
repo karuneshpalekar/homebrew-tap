@@ -1,6 +1,6 @@
 cask "devsweep" do
-  version "0.11.0"
-  sha256 "829927a57c13e7bf2f0b75e652bf8bc8531323ee1df516885d058f72a2fd1cad"
+  version "0.12.0"
+  sha256 "1fd109af9c7381fbc95215071ca64d8126c11ff33eee7376b023b48de560bb9a"
 
   url "https://github.com/karuneshpalekar/DevSweep/releases/download/v#{version}/DevSweep-#{version}.dmg"
   name "DevSweep"
@@ -15,6 +15,7 @@ cask "devsweep" do
   depends_on macos: :sonoma
 
   app "DevSweep.app"
+  binary "#{appdir}/DevSweep.app/Contents/Helpers/devsweep-cli", target: "devsweep"
 
   # Builds are ad-hoc signed, not notarized, so macOS would otherwise block the
   # first launch. Clearing the quarantine flag is what the manual steps do.
