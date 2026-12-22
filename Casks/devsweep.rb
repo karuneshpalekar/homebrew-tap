@@ -18,11 +18,15 @@ cask "devsweep" do
 
   # Builds are ad-hoc signed, not notarized, so macOS would otherwise block the
   # first launch. Clearing the quarantine flag is what the manual steps do.
-  # Legacy postflight on purpose: it works on every Homebrew version. Newer
-  # releases only warn about it for third-party taps.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DevSweep.app"]
+  # Homebrew versions before postflight_steps still need the older form.
+  if respond_to?(:postflight_steps)
+    postflight_steps do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DevSweep.app"]
+    end
+  else
+    postflight do
+      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/DevSweep.app"]
+    end
   end
 
   zap trash: [
