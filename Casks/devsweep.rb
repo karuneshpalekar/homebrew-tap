@@ -1,6 +1,6 @@
 cask "devsweep" do
-  version "0.12.1"
-  sha256 "1e21bedf1d41027e654797a73aa3b1cb8557942e0d6e914fe9fc28b4e8a5df30"
+  version "0.13.0"
+  sha256 "c231e11ec6347658ce8c7e16f68922d48410acb8e86bfd6c5cdc3534dc257825"
 
   url "https://github.com/karuneshpalekar/DevSweep/releases/download/v#{version}/DevSweep-#{version}.dmg"
   name "DevSweep"
